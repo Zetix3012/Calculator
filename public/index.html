@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bac 2026 — Simulateur de notes du Baccalauréat</title>
+  <meta name="description" content="Calculez votre note du Baccalauréat 2026 avec les coefficients officiels. Simulateur gratuit, précis et en temps réel pour le Bac Général et Technologique.">
+  <meta name="keywords" content="calcul note bac 2026, simulateur bac 2026, moyenne bac général, calculateur bac général, calcul bac mention">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="light">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        Bac<span>2026</span>
+      </a>
+
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Accueil
+        </a>
+        <a href="calculateur.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Calculateur
+        </a>
+        <a href="informations.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Informations
+        </a>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Changer le thème">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="calculateur.html" class="btn btn-primary" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Simuler
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Accueil
+      </a>
+      <a href="calculateur.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        Calculateur
+      </a>
+      <a href="informations.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        Informations
+      </a>
+      <a href="calculateur.html" class="btn btn-primary" style="margin-top: 0.5rem;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        Commencer ma simulation
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Nouveau — Mis à jour pour le Bac 2026
+      </div>
+
+      <h1 class="hero-title">
+        Calculez votre note du<br>
+        <span class="gradient">Baccalauréat 2026</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Simulez votre note du Bac en temps réel avec les coefficients officiels.
+        Contrôle continu, épreuves terminales, options — tout est pris en compte.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="calculateur.html" class="btn btn-primary btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Commencer ma simulation
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="informations.html" class="btn btn-secondary btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          En savoir plus
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">100</div>
+          <div class="hero-stat-label">Coefficients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">40%</div>
+          <div class="hero-stat-label">Contrôle continu</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">60%</div>
+          <div class="hero-stat-label">Épreuves terminales</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">100%</div>
+          <div class="hero-stat-label">Gratuit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Un calculateur complet et précis</h2>
+        <p class="section-subtitle">Tout ce dont vous avez besoin pour estimer votre note du Bac 2026</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card feature-card">
+          <div class="feature-icon blue">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          </div>
+          <h3 class="feature-title">Calcul précis</h3>
+          <p class="feature-desc">Coefficients officiels du Bac 2026, mis à jour selon les dernières réformes.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon purple">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          </div>
+          <h3 class="feature-title">Graphiques détaillés</h3>
+          <p class="feature-desc">Visualisez la répartition de vos points avec des graphiques interactifs.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <h3 class="feature-title">Simulateur d'objectifs</h3>
+          <p class="feature-desc">Calculez la note nécessaire dans chaque matière pour votre mention visée.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon orange">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </div>
+          <h3 class="feature-title">Export PDF</h3>
+          <p class="feature-desc">Exportez vos résultats en PDF pour les partager ou les conserver.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon cyan">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="feature-title">Temps réel</h3>
+          <p class="feature-desc">Les résultats se mettent à jour instantanément à chaque note saisie.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon rose">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          </div>
+          <h3 class="feature-title">100% privé</h3>
+          <p class="feature-desc">Vos données restent sur votre appareil. Aucune donnée n'est envoyée.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Comment ça marche ?</h2>
+        <p class="section-subtitle">En 3 étapes simples, obtenez une estimation précise de votre note du Bac</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Choisissez votre voie</h3>
+          <p class="step-desc">Bac Général ou Technologique, vos spécialités et options.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Entrez vos notes</h3>
+          <p class="step-desc">Contrôle continu (Première & Terminale) et épreuves terminales.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Obtenez vos résultats</h3>
+          <p class="step-desc">Moyenne, mention, graphiques et simulateur d'objectifs.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="calculateur.html" class="btn btn-primary btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Lancer le calculateur
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coefficients -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Les coefficients du Bac 2026</h2>
+        <p class="section-subtitle">Comprenez la répartition des 100 coefficients entre le contrôle continu et les épreuves terminales</p>
+      </div>
+
+      <div class="coefficients-grid">
+        <div class="card">
+          <div class="coef-card-header">
+            <div class="coef-card-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <div>
+              <h3 class="coef-card-title">Contrôle continu</h3>
+              <p class="coef-card-subtitle">40 coefficients (40%)</p>
+            </div>
+          </div>
+          <ul class="coef-list">
+            <li><span>Histoire-Géographie</span><span class="coef-badge">coef. 6</span></li>
+            <li><span>LVA</span><span class="coef-badge">coef. 6</span></li>
+            <li><span>LVB</span><span class="coef-badge">coef. 6</span></li>
+            <li><span>Enseignement scientifique</span><span class="coef-badge">coef. 6</span></li>
+            <li><span>EPS</span><span class="coef-badge">coef. 6</span></li>
+            <li><span>EMC</span><span class="coef-badge">coef. 2</span></li>
+            <li><span>Spécialité abandonnée</span><span class="coef-badge">coef. 8</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="coef-card-header">
+            <div class="coef-card-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div>
+              <h3 class="coef-card-title">Épreuves terminales</h3>
+              <p class="coef-card-subtitle purple">60 coefficients (60%)</p>
+            </div>
+          </div>
+          <ul class="coef-list">
+            <li><span>Français écrit</span><span class="coef-badge purple">coef. 5</span></li>
+            <li><span>Français oral</span><span class="coef-badge purple">coef. 5</span></li>
+            <li><span>Philosophie</span><span class="coef-badge purple">coef. 8</span></li>
+            <li><span>Grand Oral</span><span class="coef-badge purple">coef. 10</span></li>
+            <li><span>Spécialité 1</span><span class="coef-badge purple">coef. 16</span></li>
+            <li><span>Spécialité 2</span><span class="coef-badge purple">coef. 16</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mentions -->
+      <div class="card" style="max-width: 48rem; margin: 2rem auto 0;">
+        <h3 style="font-weight: 700; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.5rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Mentions au Baccalauréat
+        </h3>
+        <div class="mentions-grid">
+          <div class="mention-card red">
+            <div class="mention-label">Échec</div>
+            <div class="mention-seuil">&lt; 10</div>
+          </div>
+          <div class="mention-card gray">
+            <div class="mention-label">Sans mention</div>
+            <div class="mention-seuil">≥ 10</div>
+          </div>
+          <div class="mention-card yellow">
+            <div class="mention-label">Assez Bien</div>
+            <div class="mention-seuil">≥ 12</div>
+          </div>
+          <div class="mention-card blue">
+            <div class="mention-label">Bien</div>
+            <div class="mention-seuil">≥ 14</div>
+          </div>
+          <div class="mention-card green">
+            <div class="mention-label">Très Bien</div>
+            <div class="mention-seuil">≥ 16</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Questions fréquentes</h2>
+        <p class="section-subtitle">Tout ce que vous devez savoir sur le calcul du Bac 2026</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Comment est calculée la note du Bac 2026 ?</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            Le Bac 2026 est noté sur 100 coefficients. Le contrôle continu représente 40% (40 coefficients) et les épreuves terminales 60% (60 coefficients). La moyenne est calculée en divisant le total des points pondérés par le nombre total de coefficients.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Quels sont les coefficients du contrôle continu ?</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            Histoire-Géo (coef 6), LVA (coef 6), LVB (coef 6), Enseignement scientifique (coef 6), EPS (coef 6), EMC (coef 2) et la spécialité abandonnée en Première (coef 8). Total : 40 coefficients.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Quels sont les coefficients des épreuves terminales ?</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            Français écrit (coef 5), Français oral (coef 5), Philosophie (coef 8), Grand Oral (coef 10), Spécialité 1 (coef 16), Spécialité 2 (coef 16). Total : 60 coefficients.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Comment fonctionnent les options ?</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            Les options sont des bonus : seuls les points au-dessus de 10/20 sont comptés, multipliés par le coefficient de l'option (généralement 2). Elles ne peuvent que vous faire gagner des points.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Quelles sont les mentions au Bac ?</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            Sans mention (10-12), Assez Bien (12-14), Bien (14-16), Très Bien (16-18), Félicitations du jury (18+).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Mes données sont-elles sauvegardées ?</span>
+            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            Oui, vos simulations sont sauvegardées localement sur votre navigateur. Aucune donnée n'est envoyée vers un serveur. Vous pouvez supprimer vos données à tout moment.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2 class="cta-title">Prêt à calculer votre note ?</h2>
+      <p class="cta-subtitle">Rejoignez les lycéens qui utilisent déjà notre simulateur pour préparer leur Bac 2026</p>
+      <a href="calculateur.html" class="btn btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Commencer maintenant — c'est gratuit
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-brand">
+            <div class="logo-icon" style="width: 36px; height: 36px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            Bac<span>2026</span>
+          </a>
+          <p class="footer-desc">Le simulateur de notes du Baccalauréat 2026 le plus complet et précis. Gratuit et open-source.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="calculateur.html">Calculateur</a></li>
+            <li><a href="informations.html">Informations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Ressources</h4>
+          <ul class="footer-links">
+            <li><a href="informations.html#coefficients">Coefficients</a></li>
+            <li><a href="informations.html#controle-continu">Contrôle continu</a></li>
+            <li><a href="informations.html#epreuves-terminales">Épreuves terminales</a></li>
+            <li><a href="informations.html#options">Options</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Informations</h4>
+          <ul class="footer-links">
+            <li>Outil à titre indicatif</li>
+            <li>Basé sur les coefficients officiels</li>
+            <li>Données non transmises</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Fait avec ❤️ pour les lycéens — Bac 2026</p>
+        <p>© 2026 Bac2026. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bac-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

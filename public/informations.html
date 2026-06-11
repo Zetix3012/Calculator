@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informations — Bac 2026 | Coefficients, épreuves et contrôle continu</title>
+  <meta name="description" content="Tout savoir sur le calcul du Baccalauréat 2026 : coefficients, contrôle continu, épreuves terminales, options et mentions.">
+  <meta name="keywords" content="bac 2026, coefficients bac, contrôle continu, épreuves terminales, mentions bac">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="light">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        Bac<span>2026</span>
+      </a>
+
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Accueil
+        </a>
+        <a href="calculateur.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Calculateur
+        </a>
+        <a href="informations.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Informations
+        </a>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Changer le thème">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Accueil</a>
+      <a href="calculateur.html">Calculateur</a>
+      <a href="informations.html">Informations</a>
+    </div>
+  </nav>
+
+  <!-- Info Page -->
+  <div class="info-page">
+    <div class="container" style="max-width: 56rem;">
+      <!-- Header -->
+      <div class="info-header">
+        <h1 class="info-title">Tout savoir sur le Bac 2026</h1>
+        <p class="info-subtitle">Guide complet sur le calcul du Baccalauréat, les coefficients, le contrôle continu et les épreuves terminales.</p>
+      </div>
+
+      <!-- Table of Contents -->
+      <nav class="toc">
+        <h3 class="toc-title">Sommaire</h3>
+        <div class="toc-links">
+          <a href="#calcul" class="toc-link">Comment est calculé le Bac</a>
+          <a href="#coefficients" class="toc-link">Les coefficients</a>
+          <a href="#controle-continu" class="toc-link">Le contrôle continu</a>
+          <a href="#epreuves-terminales" class="toc-link">Les épreuves terminales</a>
+          <a href="#options" class="toc-link">Les options</a>
+          <a href="#mentions" class="toc-link">Les mentions</a>
+        </div>
+      </nav>
+
+      <!-- Sections -->
+      <div class="info-sections">
+        <!-- Comment est calculé le Bac -->
+        <section id="calcul" class="info-section">
+          <div class="info-section-header">
+            <div class="info-section-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+            </div>
+            <h2 class="info-section-title">Comment est calculé le Bac ?</h2>
+          </div>
+
+          <div class="info-content">
+            <div class="info-box blue">
+              <strong>Le Baccalauréat 2026 est évalué sur la base de 100 coefficients</strong> répartis entre le contrôle continu et les épreuves terminales.
+            </div>
+
+            <p>La réforme du Bac a introduit une part importante de contrôle continu dans le calcul de la note finale. Depuis 2021, le Bac n'est plus uniquement basé sur des épreuves finales, mais combine les moyennes de Première et Terminale avec les grandes épreuves.</p>
+
+            <p>La formule de calcul est simple :</p>
+
+            <div class="info-box" style="background-color: #f3f4f6; border-color: #d1d5db; text-align: center; font-family: monospace; font-size: 1.125rem;">
+              Moyenne = (Σ notes × coefficients) ÷ total coefficients
+            </div>
+
+            <p>Chaque matière est pondérée par un coefficient qui reflète son importance. Les spécialités choisies en Terminale ont les coefficients les plus élevés (16 chacune), ce qui montre l'importance de bien choisir ses spécialités.</p>
+          </div>
+        </section>
+
+        <!-- Les coefficients -->
+        <section id="coefficients" class="info-section">
+          <div class="info-section-header">
+            <div class="info-section-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            </div>
+            <h2 class="info-section-title">Les coefficients</h2>
+          </div>
+
+          <div class="info-content">
+            <p>Les 100 coefficients se répartissent entre <strong>40 pour le contrôle continu</strong> et <strong>60 pour les épreuves terminales</strong>.</p>
+
+            <h3 style="font-weight: 700; margin: 1.5rem 0 1rem;">Contrôle continu (40 coefficients)</h3>
+
+            <div class="info-table-wrapper">
+              <table class="info-table">
+                <thead>
+                  <tr>
+                    <th>Matière</th>
+                    <th style="text-align: center;">Coefficient</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Histoire-Géographie</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">6</span></td><td>Moyenne de Première (3) + Terminale (3)</td></tr>
+                  <tr><td>LVA</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">6</span></td><td>Moyenne de Première (3) + Terminale (3)</td></tr>
+                  <tr><td>LVB</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">6</span></td><td>Moyenne de Première (3) + Terminale (3)</td></tr>
+                  <tr><td>Enseignement scientifique</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">6</span></td><td>Moyenne de Première (3) + Terminale (3)</td></tr>
+                  <tr><td>EPS</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">6</span></td><td>Note unique sur l'ensemble du cycle</td></tr>
+                  <tr><td>EMC</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Moyenne de Première (1) + Terminale (1)</td></tr>
+                  <tr><td>Spécialité abandonnée</td><td style="text-align: center;"><span style="background-color: #dbeafe; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">8</span></td><td>Moyenne de la spécialité suivie uniquement en Première</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td><strong>Total</strong></td><td style="text-align: center;"><span style="background-color: #2563eb; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">40</span></td><td></td></tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <h3 style="font-weight: 700; margin: 1.5rem 0 1rem;">Épreuves terminales (60 coefficients)</h3>
+
+            <div class="info-table-wrapper">
+              <table class="info-table">
+                <thead>
+                  <tr>
+                    <th>Épreuve</th>
+                    <th style="text-align: center;">Coefficient</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Français écrit</td><td style="text-align: center;"><span style="background-color: #ede9fe; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">5</span></td><td>Épreuve en fin de Première</td></tr>
+                  <tr><td>Français oral</td><td style="text-align: center;"><span style="background-color: #ede9fe; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">5</span></td><td>Épreuve en fin de Première</td></tr>
+                  <tr><td>Philosophie</td><td style="text-align: center;"><span style="background-color: #ede9fe; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">8</span></td><td>Épreuve en Terminale</td></tr>
+                  <tr><td>Grand Oral</td><td style="text-align: center;"><span style="background-color: #ede9fe; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">10</span></td><td>Épreuve en Terminale, portant sur les spécialités</td></tr>
+                  <tr><td>Spécialité 1</td><td style="text-align: center;"><span style="background-color: #ede9fe; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">16</span></td><td>Épreuve en Terminale</td></tr>
+                  <tr><td>Spécialité 2</td><td style="text-align: center;"><span style="background-color: #ede9fe; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">16</span></td><td>Épreuve en Terminale</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td><strong>Total</strong></td><td style="text-align: center;"><span style="background-color: #7c3aed; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">60</span></td><td></td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Le contrôle continu -->
+        <section id="controle-continu" class="info-section">
+          <div class="info-section-header">
+            <div class="info-section-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <h2 class="info-section-title">Le contrôle continu</h2>
+          </div>
+
+          <div class="info-content">
+            <p>Le contrôle continu représente <strong>40% de la note finale</strong> du Bac. Il correspond aux moyennes obtenues dans les matières du tronc commun pendant les années de Première et de Terminale.</p>
+
+            <p>Les matières prises en compte sont :</p>
+
+            <ul>
+              <li><strong>Histoire-Géographie</strong> — coefficient 6 (3 en 1re + 3 en Tle)</li>
+              <li><strong>Langue vivante A</strong> — coefficient 6 (3 en 1re + 3 en Tle)</li>
+              <li><strong>Langue vivante B</strong> — coefficient 6 (3 en 1re + 3 en Tle)</li>
+              <li><strong>Enseignement scientifique</strong> — coefficient 6 (3 en 1re + 3 en Tle)</li>
+              <li><strong>Éducation physique et sportive (EPS)</strong> — coefficient 6</li>
+              <li><strong>Enseignement moral et civique (EMC)</strong> — coefficient 2 (1 en 1re + 1 en Tle)</li>
+              <li><strong>Spécialité abandonnée en fin de Première</strong> — coefficient 8</li>
+            </ul>
+
+            <div class="info-box yellow">
+              💡 <strong>Conseil :</strong> Ne négligez pas le contrôle continu ! Avec 40 coefficients sur 100, il a un impact très significatif sur votre note finale.
+            </div>
+          </div>
+        </section>
+
+        <!-- Les épreuves terminales -->
+        <section id="epreuves-terminales" class="info-section">
+          <div class="info-section-header">
+            <div class="info-section-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h2 class="info-section-title">Les épreuves terminales</h2>
+          </div>
+
+          <div class="info-content">
+            <p>Les épreuves terminales représentent <strong>60% de la note finale</strong> du Bac. Elles comprennent des épreuves passées en fin de Première (français) et en Terminale.</p>
+
+            <h3 style="font-weight: 700; margin: 1.5rem 0 1rem;">En fin de Première</h3>
+            <ul>
+              <li><strong>Français écrit</strong> (coef 5) : dissertation ou commentaire de texte</li>
+              <li><strong>Français oral</strong> (coef 5) : explication de texte et entretien</li>
+            </ul>
+
+            <h3 style="font-weight: 700; margin: 1.5rem 0 1rem;">En Terminale</h3>
+            <ul>
+              <li><strong>Philosophie</strong> (coef 8) : dissertation ou explication de texte</li>
+              <li><strong>Grand Oral</strong> (coef 10) : oral de 20 minutes portant sur les spécialités</li>
+              <li><strong>Spécialité 1</strong> (coef 16) : épreuve écrite/pratique selon la spécialité</li>
+              <li><strong>Spécialité 2</strong> (coef 16) : épreuve écrite/pratique selon la spécialité</li>
+            </ul>
+
+            <div class="info-box purple">
+              🎯 <strong>Stratégie :</strong> Avec un coefficient de 16 chacune, vos deux spécialités de Terminale représentent à elles seules 32% de votre note finale. Investissez-y un maximum de travail !
+            </div>
+          </div>
+        </section>
+
+        <!-- Les options -->
+        <section id="options" class="info-section">
+          <div class="info-section-header">
+            <div class="info-section-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            </div>
+            <h2 class="info-section-title">Les options</h2>
+          </div>
+
+          <div class="info-content">
+            <p>Les options facultatives sont un <strong>bonus</strong>. Seuls les points au-dessus de 10/20 sont comptés, multipliés par le coefficient de l'option. Elles ne peuvent que vous faire gagner des points.</p>
+
+            <div class="info-table-wrapper">
+              <table class="info-table">
+                <thead>
+                  <tr>
+                    <th>Option</th>
+                    <th style="text-align: center;">Coefficient</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Maths Expertes</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Pour les élèves ayant choisi la spé Maths</td></tr>
+                  <tr><td>Maths Complémentaires</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Pour les élèves ayant abandonné la spé Maths</td></tr>
+                  <tr><td>Latin</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Langue ancienne</td></tr>
+                  <tr><td>Grec</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Langue ancienne</td></tr>
+                  <tr><td>DGEMC</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Droit et grands enjeux du monde contemporain</td></tr>
+                  <tr><td>Arts</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Option arts facultative</td></tr>
+                  <tr><td>Langue vivante C</td><td style="text-align: center;"><span style="background-color: #d1fae5; color: #059669; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 700; font-size: 0.875rem;">2</span></td><td>Troisième langue vivante</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="info-box green">
+              ✅ <strong>Exemple :</strong> Si vous obtenez 15/20 en Latin (coef 2), vous gagnez (15 - 10) × 2 = <strong>10 points bonus</strong> !
+            </div>
+          </div>
+        </section>
+
+        <!-- Les mentions -->
+        <section id="mentions" class="info-section">
+          <div class="info-section-header">
+            <div class="info-section-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <h2 class="info-section-title">Les mentions</h2>
+          </div>
+
+          <div class="info-content">
+            <p>La mention obtenue au Bac dépend de votre moyenne générale. Elle apparaît sur votre diplôme et peut être un atout pour vos études supérieures.</p>
+
+            <div class="mentions-grid" style="margin-top: 1.5rem;">
+              <div class="mention-card gray">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📝</div>
+                <div class="mention-label">Sans mention</div>
+                <div class="mention-seuil">10 à 11,99</div>
+              </div>
+              <div class="mention-card yellow">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">👍</div>
+                <div class="mention-label">Assez Bien</div>
+                <div class="mention-seuil">12 à 13,99</div>
+              </div>
+              <div class="mention-card blue">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">✨</div>
+                <div class="mention-label">Bien</div>
+                <div class="mention-seuil">14 à 15,99</div>
+              </div>
+              <div class="mention-card green">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🌟</div>
+                <div class="mention-label">Très Bien</div>
+                <div class="mention-seuil">16 à 17,99</div>
+              </div>
+              <div class="mention-card" style="background-color: #f5f3ff; border-color: #c4b5fd;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🏆</div>
+                <div class="mention-label">Félicitations</div>
+                <div class="mention-seuil">18 et plus</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align: center; margin-top: 4rem;">
+        <a href="calculateur.html" class="btn btn-primary btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Calculer ma note
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border: none;">
+        <p>Fait avec ❤️ pour les lycéens — Bac 2026</p>
+        <p>© 2026 Bac2026. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bac-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

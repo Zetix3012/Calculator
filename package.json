@@ -1,0 +1,18 @@
+{
+  "name": "bac2026-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://Zetix3012.github.io/Calculator",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo 'Static site - no build needed'",
+    "start": "node server.js",
+    "deploy": "gh-pages -d ."
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

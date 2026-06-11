@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur Bac 2026 — Simulateur de notes</title>
+  <meta name="description" content="Calculez votre note du Baccalauréat 2026 avec les coefficients officiels. Simulateur gratuit et en temps réel.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        Bac<span>2026</span>
+      </a>
+
+      <div class="navbar-nav">
+        <a href="index.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Accueil
+        </a>
+        <a href="calculateur.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          Calculateur
+        </a>
+        <a href="informations.html" class="navbar-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Informations
+        </a>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Changer le thème">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Accueil</a>
+      <a href="calculateur.html">Calculateur</a>
+      <a href="informations.html">Informations</a>
+    </div>
+  </nav>
+
+  <!-- Calculator App -->
+  <div id="calculator-app" class="calculator-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="calculator-header">
+        <h1 class="calculator-title">Calculateur Bac 2026</h1>
+        <p class="calculator-subtitle">Simulez votre note du Baccalauréat en temps réel</p>
+      </div>
+
+      <!-- Steps Indicator -->
+      <div class="steps-indicator">
+        <button class="step-btn active" onclick="setStep(1)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Voie & Spécialités</span>
+        </button>
+        <button class="step-btn inactive" onclick="setStep(2)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Contrôle continu</span>
+        </button>
+        <button class="step-btn inactive" onclick="setStep(3)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+          <span>Épreuves terminales</span>
+        </button>
+        <button class="step-btn inactive" onclick="setStep(4)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>Options</span>
+        </button>
+
+        <div class="steps-actions">
+          <button class="icon-btn" onclick="openHistory()" title="Historique">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          </button>
+          <button class="icon-btn" onclick="resetCalculator()" title="Réinitialiser">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="calculator-layout">
+        <!-- Main Content -->
+        <div class="calculator-main">
+          <!-- Step 1: Voie & Spécialités -->
+          <div class="step-content active">
+            <div class="step-section">
+              <h2 class="step-section-title">Choix de la voie</h2>
+              <div class="choice-grid">
+                <button class="choice-card" data-voie="generale">
+                  <div class="choice-emoji">📚</div>
+                  <p class="choice-title">Bac Général</p>
+                  <p class="choice-desc">Voie générale avec choix de spécialités</p>
+                </button>
+                <button class="choice-card" data-voie="technologique">
+                  <div class="choice-emoji">🔧</div>
+                  <p class="choice-title">Bac Technologique</p>
+                  <p class="choice-desc">Voie technologique (STMG, STI2D...)</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-section" id="filiere-techno-section" style="display: none;">
+              <h2 class="step-section-title">Filière technologique</h2>
+              <div class="choice-grid choice-grid-3" id="filiere-techno-grid"></div>
+            </div>
+
+            <div class="step-section" id="specialites-section" style="display: none;">
+              <h2 class="step-section-title">Spécialités conservées en Terminale</h2>
+              <p class="step-section-subtitle">Sélectionnez vos 2 spécialités de Terminale</p>
+              <div class="choice-grid choice-grid-3" id="specialites-grid"></div>
+            </div>
+
+            <div class="step-section" id="abandon-section" style="display: none;">
+              <h2 class="step-section-title">Spécialité abandonnée en Première</h2>
+              <p class="step-section-subtitle">Sélectionnez la spécialité que vous avez abandonnée</p>
+              <div class="choice-grid choice-grid-3" id="abandon-grid"></div>
+            </div>
+          </div>
+
+          <!-- Step 2: Contrôle Continu -->
+          <div class="step-content">
+            <div class="step-section">
+              <h2 class="step-section-title">📗 Première — Contrôle continu</h2>
+              <div class="grades-grid" id="cc-premiere-grid"></div>
+            </div>
+
+            <div class="step-section">
+              <h2 class="step-section-title">📘 Terminale — Contrôle continu</h2>
+              <div class="grades-grid" id="cc-terminale-grid"></div>
+            </div>
+
+            <div class="step-section">
+              <h2 class="step-section-title">🏃 EPS</h2>
+              <div class="grades-grid" id="cc-eps-grid" style="max-width: 400px;"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Épreuves Terminales -->
+          <div class="step-content">
+            <div class="step-section">
+              <h2 class="step-section-title">✍️ Épreuves de Première</h2>
+              <div class="grades-grid" id="term-premiere-grid"></div>
+            </div>
+
+            <div class="step-section">
+              <h2 class="step-section-title">🎓 Épreuves de Terminale</h2>
+              <div class="grades-grid" id="term-terminale-grid"></div>
+            </div>
+          </div>
+
+          <!-- Step 4: Options -->
+          <div class="step-content">
+            <div class="step-section">
+              <h2 class="step-section-title">➕ Options facultatives</h2>
+              <p class="step-section-subtitle">Seuls les points au-dessus de 10 comptent en bonus</p>
+              <div class="choice-grid" id="options-grid"></div>
+            </div>
+
+            <div class="step-section" style="display: none;">
+              <h3 style="font-weight: 600; margin: 0 0 1rem;">Notes des options</h3>
+              <div class="grades-grid" id="options-notes-grid"></div>
+            </div>
+
+            <div class="step-section">
+              <h3 style="font-weight: 600; margin: 0 0 1rem;">💾 Sauvegarder la simulation</h3>
+              <div class="save-section">
+                <input type="text" id="sim-name" class="save-input" placeholder="Nom de la simulation...">
+                <button class="btn save-btn" onclick="saveCurrentSimulation()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  Sauvegarder
+                </button>
+              </div>
+            </div>
+
+            <div class="step-section">
+              <h3 style="font-weight: 600; margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                Simulateur d'objectifs
+              </h3>
+              <p class="objective-intro">Combien me faut-il dans une matière pour atteindre une mention ?</p>
+
+              <div class="objective-section">
+                <div>
+                  <label style="font-size: 0.75rem; font-weight: 500; color: #6b7280; display: block; margin-bottom: 0.25rem;">Mention visée</label>
+                  <select class="objective-select" id="objective-mention" onchange="calculateObjective()">
+                  </select>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.75rem; font-weight: 500; color: #6b7280; display: block; margin-bottom: 0.25rem;">Matière cible</label>
+                  <select class="objective-select" id="objective-subject" onchange="calculateObjective()">
+                  </select>
+                </div>
+
+                <div class="objective-result" id="objective-result" style="display: none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="calculator-nav">
+            <button class="btn btn-secondary" id="prev-btn" onclick="prevStep()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Précédent
+            </button>
+            <button class="btn btn-primary" id="next-btn" onclick="nextStep()">
+              Suivant
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Results -->
+        <div class="calculator-sidebar">
+          <div class="results-panel">
+            <!-- Progress -->
+            <div class="result-card">
+              <div class="progress-section">
+                <span class="progress-label">Progression</span>
+                <span class="progress-value" id="progress-value">0/18 notes</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Main Result -->
+            <div class="result-card main" id="main-result-card" style="border-color: #DC2626;">
+              <div class="main-result">
+                <div class="main-result-icon" id="main-result-icon" style="background-color: rgba(220, 38, 38, 0.1);">❌</div>
+                <div>
+                  <p class="main-result-label">Moyenne estimée</p>
+                  <p class="main-result-value" id="main-result-value">0.00<span>/20</span></p>
+                </div>
+              </div>
+
+              <div class="mention-badge" id="mention-badge" style="color: #DC2626;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                Échec
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    <span class="stat-label">Points</span>
+                  </div>
+                  <p class="stat-value" id="stat-points">0</p>
+                  <p class="stat-sub" id="stat-points-max">/ 2000</p>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    <span class="stat-label">Avance/Retard</span>
+                  </div>
+                  <p class="stat-value negative" id="stat-avance">-1000</p>
+                  <p class="stat-sub">points</p>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                    <span class="stat-label">Réussite</span>
+                  </div>
+                  <p class="stat-value" id="stat-reussite">0%</p>
+                </div>
+
+                <div class="stat-card">
+                  <div class="stat-header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    <span class="stat-label">Coefficients</span>
+                  </div>
+                  <p class="stat-value" id="stat-coefs">100</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="result-card">
+              <h3 style="font-size: 0.875rem; font-weight: 600; margin: 0 0 1rem;">Répartition des points</h3>
+              <div class="chart-container">
+                <canvas id="result-chart"></canvas>
+              </div>
+              <div class="chart-legend" id="chart-legend"></div>
+            </div>
+
+            <!-- Mentions Progress -->
+            <div class="result-card">
+              <h3 style="font-size: 0.875rem; font-weight: 600; margin: 0 0 1rem;">Objectifs de mention</h3>
+              <div class="mentions-progress" id="mentions-progress"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+              <button class="btn btn-primary" onclick="exportPDF()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                Exporter PDF
+              </button>
+              <button class="btn btn-secondary btn-icon" onclick="shareResult()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-overlay" id="history-modal" onclick="closeHistory()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">📋 Historique des simulations</h2>
+        <button class="modal-close" onclick="closeHistory()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="simulation-list" id="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border: none;">
+        <p>Fait avec ❤️ pour les lycéens — Bac 2026</p>
+        <p>© 2026 Bac2026. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/bac-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
